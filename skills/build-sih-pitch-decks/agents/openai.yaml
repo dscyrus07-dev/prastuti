@@ -1,0 +1,4 @@
+interface:
+  display_name: "SIH Pitch Deck Builder"
+  short_description: "Research-led, jury-ready SIH presentation decks"
+  default_prompt: "Use $build-sih-pitch-decks to turn my project brief and reference template into a jury-ready SIH presentation."
