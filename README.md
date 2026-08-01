@@ -7,6 +7,7 @@ The product is intentionally opinionated: it asks for evidence, exposes missing 
 ## What works
 
 - Six-slide SIH idea-submission structure
+- Engineering-grade diagrams: trust boundaries, message sequences, state machines, data lineage, retry/idempotency, and failure-recovery matrices
 - Conclusion-led narrative and project-specific proof objects
 - Validated OpenAI Structured Output through the Responses API
 - Bring-your-own OpenAI API key flow

@@ -17,6 +17,7 @@ For substantial work, read:
 - `references/evidence-playbook.md` for research depth, claim support, and source discipline.
 - `references/visual-playbook.md` for template inheritance, wireframes, screenshots, density, and anti-slop rules.
 - `references/intake-schema.md` when converting a loose prompt into a build brief.
+- `references/engineering-diagram-playbook.md` when the user asks for an engineering, highly technical, complex-flow, production-architecture, reliability, security, offline-sync, or system-design-heavy deck.
 
 Do not start slide design until the brief, sources, claim spine, and proof objects are explicit.
 
@@ -67,6 +68,8 @@ Use project-specific visuals:
 
 - annotated current-vs-proposed journey;
 - system/data-flow architecture with real labels and boundaries;
+- sequence and state-machine views for failure-sensitive workflows;
+- data-lineage, retry/idempotency, observability, and recovery proof for production claims;
 - 3-5 key UI screens connected as a task flow;
 - prototype or demo screenshots with captions describing what is proven;
 - innovation comparison against current alternatives;
@@ -88,6 +91,8 @@ Use the official six-slide structure when required, but make each page visually 
 
 Do not leave space empty merely to look premium, and do not fill space with badges, icons, repeated rounded cards, gradients, or generic illustrations. Density is acceptable when hierarchy is unmistakable and the slide remains readable at full-screen presentation size.
 
+For an engineering-heavy deck, apply `references/engineering-diagram-playbook.md`. Require a real component/deployment map, one message-level sequence or state machine, explicit trust boundaries, at least three project-specific failure/recovery paths, and screenshots mapped to the states or components they prove. Generic `frontend -> backend -> AI -> database` diagrams are blocking failures.
+
 ### 8. Run SIH-specific QA
 
 In addition to the companion presentation QA, verify:
@@ -97,6 +102,10 @@ In addition to the companion presentation QA, verify:
 - the exact problem statement is answered, not a nearby problem;
 - novelty is demonstrated by comparison, not asserted;
 - architecture names actual components, data, actors, trust boundaries, and failure paths;
+- synchronous and asynchronous connectors are distinguishable and attach to the correct nodes;
+- state machines show allowed transitions, terminal states, conflict/retry branches, and durable truth;
+- reliability claims map failure -> detection -> fallback -> recovery -> observable signal;
+- screenshots prove named architecture stages, user states, or exception paths rather than serving as decoration;
 - prototype screens prove a complete core workflow;
 - feasibility includes deployment context, constraints, risks, and mitigation;
 - impact names beneficiary, baseline, mechanism, metric, and measurement plan;
