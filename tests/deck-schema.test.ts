@@ -20,4 +20,27 @@ describe("deck contracts", () => {
     const invalid = { ...sampleDeck, slides: sampleDeck.slides.slice(0, 5) };
     expect(deckSchema.safeParse(invalid).success).toBe(false);
   });
+
+  it("normalizes empty and whitespace-only optional brief fields to TBD", () => {
+    // The form submits every key, so defaults never saw `undefined`;
+    // empty strings must normalize instead of rendering blank in the deck.
+    const parsed = briefSchema.parse({
+      ...sampleBrief,
+      problemId: "",
+      organization: "   ",
+      teamId: "",
+      feasibility: "\n\t",
+      impact: "",
+    });
+    expect(parsed.problemId).toBe("TBD");
+    expect(parsed.organization).toBe("TBD");
+    expect(parsed.teamId).toBe("TBD");
+    expect(parsed.feasibility).toBe("TBD");
+    expect(parsed.impact).toBe("TBD");
+  });
+
+  it("keeps supplied optional brief values unchanged", () => {
+    const parsed = briefSchema.parse({ ...sampleBrief, problemId: "SIH25001" });
+    expect(parsed.problemId).toBe("SIH25001");
+  });
 });

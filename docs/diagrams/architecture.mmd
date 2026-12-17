@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph Browser["Browser (client)"]
+        F[DeckBuilder<br/>brief form · BYOK · upload]
+        TI[template-inspector<br/>JSZip — local only]
+        PV[SlidePreview<br/>6 per-kind components]
+        PX[pptx.ts<br/>deterministic renderer]
+    end
+
+    subgraph Server["Next.js route (server)"]
+        R[POST /api/generate<br/>120KB cap · zod · sk- guard]
+    end
+
+    OA[OpenAI Responses API<br/>Structured Output]
+    PPT([.pptx download<br/>native shapes])
+
+    F -->|brief + key + model| R
+    R -->|zodTextFormat deckSchema| OA
+    OA -->|validated deck JSON| R
+    R -->|deck plan| F
+    F -->|deckSchema re-check| PV
+    F -->|downloadPptx| PX
+    PX --> PPT
+    TI -.->|summary into brief| F

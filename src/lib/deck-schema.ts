@@ -2,22 +2,32 @@ import { z } from "zod";
 
 const shortText = z.string().min(1).max(180);
 
+// Optional brief fields: the form always submits every key, so an empty or
+// whitespace-only string — not just a missing key — must fall back to the
+// placeholder. `.default()` alone only fires on `undefined`.
+const defaulted = (max: number, fallback = "TBD") =>
+  z
+    .string()
+    .max(max)
+    .default(fallback)
+    .transform((value) => (value.trim() ? value : fallback));
+
 export const briefSchema = z.object({
   projectTitle: z.string().min(2).max(80),
-  problemId: z.string().max(40).default("TBD"),
+  problemId: defaulted(40),
   problemTitle: z.string().min(10).max(500),
-  organization: z.string().max(120).default("TBD"),
-  theme: z.string().max(100).default("TBD"),
+  organization: defaulted(120),
+  theme: defaulted(100),
   category: z.enum(["Software", "Hardware"]),
-  teamName: z.string().max(80).default("TBD"),
-  teamId: z.string().max(40).default("TBD"),
+  teamName: defaulted(80),
+  teamId: defaulted(40),
   audience: z.string().min(3).max(500),
   solution: z.string().min(20).max(3000),
   technicalApproach: z.string().min(10).max(3000),
-  feasibility: z.string().max(2000).default("TBD"),
-  impact: z.string().max(2000).default("TBD"),
+  feasibility: defaulted(2000),
+  impact: defaulted(2000),
   sources: z.string().max(5000).default(""),
-  templateSummary: z.string().max(1000).default("No template supplied"),
+  templateSummary: defaulted(1000, "No template supplied"),
 });
 
 const sourceSchema = z.object({

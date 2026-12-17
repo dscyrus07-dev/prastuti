@@ -107,3 +107,10 @@ Install it in Codex by copying that directory to your Codex skills folder.
 ## License
 
 MIT
+
+This repository is a maintained derivative of
+[divyanshu-iitian/prastuti](https://github.com/divyanshu-iitian/prastuti)
+(forked at `74ed711`), published for portfolio purposes by
+[dscyrus07-dev](https://github.com/dscyrus07-dev). Changes since the fork
+point are recorded in `CHANGELOG.md` and [`docs/technical-audit.md`](docs/technical-audit.md).
+The MIT license and copyright notice are retained.

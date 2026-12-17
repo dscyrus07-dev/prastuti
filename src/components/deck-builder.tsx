@@ -84,6 +84,9 @@ export function DeckBuilder() {
       setError("Complete the project title, problem, audience, solution, and technical approach first.");
       return;
     }
+    // Store the normalized brief so empty optional fields render as "TBD"
+    // in the preview and exported PPTX, matching what the API received.
+    setBrief(parsedBrief.data);
     if (!apiKey.startsWith("sk-")) {
       setError("Enter a valid OpenAI API key, or use the sample deck.");
       return;
@@ -129,7 +132,7 @@ export function DeckBuilder() {
         <nav aria-label="Primary navigation">
           <a href="#builder">Builder</a>
           <a href="#quality">Quality</a>
-          <a href="https://github.com/divyanshu-iitian/prastuti" target="_blank" rel="noreferrer"><GithubLogo size={18} weight="bold" />GitHub</a>
+          <a href="https://github.com/dscyrus07-dev/prastuti" target="_blank" rel="noreferrer"><GithubLogo size={18} weight="bold" />GitHub</a>
         </nav>
       </header>
 
@@ -213,8 +216,8 @@ export function DeckBuilder() {
           <section className="qa-panel" id="quality">
             <div className="qa-heading"><span>Evidence QA</span><b>{deck.qa.missingEvidence.length ? "Needs proof" : "Ready for review"}</b></div>
             <div className="qa-columns">
-              <div><h3><CheckCircle size={17} weight="fill" />Supported</h3>{deck.qa.supportedClaims.slice(0, 3).map((item) => <p key={item}>{item}</p>)}</div>
-              <div><h3><WarningCircle size={17} weight="fill" />Still missing</h3>{deck.qa.missingEvidence.slice(0, 3).map((item) => <p key={item}>{item}</p>)}</div>
+              <div><h3><CheckCircle size={17} weight="fill" />Supported</h3>{deck.qa.supportedClaims.slice(0, 3).map((item, index) => <p key={`${item}-${index}`}>{item}</p>)}</div>
+              <div><h3><WarningCircle size={17} weight="fill" />Still missing</h3>{deck.qa.missingEvidence.slice(0, 3).map((item, index) => <p key={`${item}-${index}`}>{item}</p>)}</div>
             </div>
           </section>
         </section>

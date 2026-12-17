@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant UI as DeckBuilder
+    participant RT as /api/generate
+    participant OA as OpenAI API
+    participant PP as pptx.ts
+
+    U->>UI: brief + API key + model
+    UI->>UI: briefSchema.safeParse (normalize "" → "TBD")
+    UI->>RT: POST { apiKey, model, brief }
+    RT->>RT: stream body, hard 120KB cap
+    alt body too large
+        RT-->>UI: 413
+    else malformed JSON
+        RT-->>UI: 400
+    end
+    RT->>RT: generationRequestSchema + sk- check
+    RT->>OA: responses.parse(model, SYSTEM_PROMPT,<br/>zodTextFormat(deckSchema))
+    OA-->>RT: six-slide deck plan
+    RT-->>UI: { deck }
+    UI->>UI: deckSchema.safeParse (never trust the wire)
+    UI-->>U: preview + Evidence QA
+    U->>UI: Download PPTX
+    UI->>PP: createPresentation(deck, brief)
+    PP-->>U: editable .pptx

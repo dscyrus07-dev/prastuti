@@ -39,11 +39,11 @@ function SolutionPreview({ deck }: { deck: DeckPlan }) {
       <div className="solution-columns">
         <div>
           <strong>Where the flow breaks</strong>
-          {slide.painPoints.map((item, index) => <p key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</p>)}
+          {slide.painPoints.map((item, index) => <p key={`${item}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span>{item}</p>)}
         </div>
         <div className="solution-change">
           <strong>What changes</strong>
-          {slide.differentiators.map((item) => <p key={item}>{item}</p>)}
+          {slide.differentiators.map((item, index) => <p key={`${item}-${index}`}>{item}</p>)}
         </div>
       </div>
       <span className="slide-number">02</span>
@@ -65,7 +65,7 @@ function TechnicalPreview({ deck }: { deck: DeckPlan }) {
         ))}
       </div>
       <div className="prototype-rail">
-        {slide.prototypeSteps.map((step, index) => <span key={step}><b>{index + 1}</b>{step}</span>)}
+        {slide.prototypeSteps.map((step, index) => <span key={`${step}-${index}`}><b>{index + 1}</b>{step}</span>)}
       </div>
       <span className="slide-number">03</span>
     </div>
@@ -80,10 +80,10 @@ function FeasibilityPreview({ deck }: { deck: DeckPlan }) {
       <h2>{slide.claim}</h2>
       <div className="feasibility-layout">
         <div className="milestone-list">
-          {slide.milestones.map((item) => <div key={item.name}><strong>{item.name}</strong><span>{item.exitEvidence}</span></div>)}
+          {slide.milestones.map((item, index) => <div key={`${item.name}-${index}`}><strong>{item.name}</strong><span>{item.exitEvidence}</span></div>)}
         </div>
         <div className="risk-list">
-          {slide.risks.map((item) => <div key={item.risk}><strong>{item.risk}</strong><span>{item.mitigation}</span></div>)}
+          {slide.risks.map((item, index) => <div key={`${item.risk}-${index}`}><strong>{item.risk}</strong><span>{item.mitigation}</span></div>)}
         </div>
       </div>
       <span className="slide-number">04</span>
@@ -98,10 +98,10 @@ function ImpactPreview({ deck }: { deck: DeckPlan }) {
       <span className="slide-kicker">Impact and benefits</span>
       <h2>{slide.claim}</h2>
       <div className="metric-rail">
-        {slide.metrics.map((metric) => <div key={metric.label}><b>{metric.value}</b><strong>{metric.label}</strong><span>{metric.basis}</span></div>)}
+        {slide.metrics.map((metric, index) => <div key={`${metric.label}-${index}`}><b>{metric.value}</b><strong>{metric.label}</strong><span>{metric.basis}</span></div>)}
       </div>
       <div className="impact-bottom">
-        <div>{slide.benefits.map((benefit) => <p key={benefit}>{benefit}</p>)}</div>
+        <div>{slide.benefits.map((benefit, index) => <p key={`${benefit}-${index}`}>{benefit}</p>)}</div>
         <blockquote>{slide.measurementPlan}</blockquote>
       </div>
       <span className="slide-number">05</span>

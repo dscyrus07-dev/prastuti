@@ -7,14 +7,62 @@ import { buildUserPrompt, SYSTEM_PROMPT } from "@/lib/prompt";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
+const MAX_BODY_BYTES = 120_000;
+
+class BodyTooLargeError extends Error {}
+class MalformedBodyError extends Error {}
+
+// Reads the body with a hard byte cap. The Content-Length header is only a
+// pre-check: chunked requests can omit it, so the streamed count is what
+// actually enforces the limit.
+async function parseJsonBody(request: Request): Promise<unknown> {
+  const declared = Number(request.headers.get("content-length") ?? 0);
+  if (declared > MAX_BODY_BYTES) {
+    throw new BodyTooLargeError();
+  }
+  const reader = request.body?.getReader();
+  if (!reader) {
+    throw new MalformedBodyError();
+  }
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) {
+      break;
+    }
+    total += value.byteLength;
+    if (total > MAX_BODY_BYTES) {
+      await reader.cancel();
+      throw new BodyTooLargeError();
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  try {
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    throw new MalformedBodyError();
+  }
+}
+
 export async function POST(request: Request) {
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > 120_000) {
-    return Response.json({ error: "Request is too large." }, { status: 413 });
+  let raw: unknown;
+  try {
+    raw = await parseJsonBody(request);
+  } catch (error) {
+    if (error instanceof BodyTooLargeError) {
+      return Response.json({ error: "Request is too large." }, { status: 413 });
+    }
+    return Response.json({ error: "Request body must be valid JSON." }, { status: 400 });
   }
 
   try {
-    const raw = await request.json();
     const parsed = generationRequestSchema.safeParse(raw);
     if (!parsed.success) {
       return Response.json({ error: "Please complete the required brief fields.", issues: parsed.error.flatten() }, { status: 400 });
